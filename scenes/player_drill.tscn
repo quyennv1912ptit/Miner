@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b6jye2inpevv7"]
+
+[ext_resource type="Script" uid="uid://dmn5dpesb1wor" path="res://scenes/camera_2d.gd" id="1_frsxi"]
+[ext_resource type="Texture2D" uid="uid://ddctopibbh1ij" path="res://big-creeper-face.png" id="1_o55oq"]
+[ext_resource type="Script" uid="uid://bmju2blppjtsa" path="res://scenes/player_drill.gd" id="1_yolj5"]
+
+[sub_resource type="Gradient" id="Gradient_frsxi"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o55oq"]
+gradient = SubResource("Gradient_frsxi")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yolj5"]
+size = Vector2(160, 160)
+
+[node name="PlayerDrill" type="CharacterBody2D" unique_id=1405456455]
+script = ExtResource("1_yolj5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1008527027]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_o55oq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1036885760]
+script = ExtResource("1_frsxi")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=51206799]
+texture = SubResource("GradientTexture2D_o55oq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=662107200]
+shape = SubResource("RectangleShape2D_yolj5")
